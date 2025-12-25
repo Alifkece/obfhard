@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALIFTZY JavaScript Obfuscator</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+<style>
+:root{
+--bg:#000;--text:#fff;--muted:#aaa;
+--primary:#ff0000;--secondary:#AD4AE7;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.1),transparent 30%),
+radial-gradient(circle at 80% 10%,rgba(255,255,255,.08),transparent 25%),
+radial-gradient(circle at 50% 90%,rgba(255,255,255,.05),transparent 30%),
+var(--bg);
+color:var(--text);min-height:100vh;padding:20px;
+}
+.container{max-width:1100px;margin:auto}
+.profile-wrapper{
+width:150px;height:150px;border-radius:50%;
+margin:0 auto 25px;padding:5px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+box-shadow:0 0 25px rgba(173,74,231,.5);
+animation:glow 4s infinite alternate
+}
+.profile-wrapper video{
+width:100%;height:100%;border-radius:50%;object-fit:cover
+}
+@keyframes glow{
+0%{box-shadow:0 0 15px var(--primary)}
+100%{box-shadow:0 0 30px var(--secondary)}
+}
+.header{text-align:center;margin-bottom:30px}
+.title{font-family:'Orbitron',sans-serif;font-size:36px;font-weight:800}
+.subtitle{color:var(--muted)}
+.section{
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.15);
+border-radius:18px;padding:28px;
+margin-bottom:30px;position:relative
+}
+.section::before{
+content:'';position:absolute;top:0;left:0;right:0;height:3px;
+background:linear-gradient(90deg,var(--primary),var(--secondary))
+}
+.section-title{
+font-family:'Orbitron',sans-serif;
+font-size:22px;margin-bottom:20px;
+display:flex;align-items:center;gap:10px
+}
+.label{margin-bottom:8px;font-weight:600;color:#ddd}
+.input{
+width:100%;padding:12px;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.2);
+border-radius:12px;color:#fff;margin-bottom:10px
+}
+textarea{min-height:160px;resize:vertical}
+.btn{
+width:100%;padding:14px;
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+border:none;border-radius:12px;
+color:#fff;font-weight:bold;cursor:pointer
+}
+.note{
+margin-top:15px;
+background:rgba(173,74,231,.1);
+border-left:4px solid #fff900;
+padding:15px;border-radius:8px
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<div class="profile-wrapper">
+<video src="https://raw.githubusercontent.com/NdikzDatabase/Database/main/Database/1766676891929-su9mmk.mp4" autoplay loop muted></video>
+</div>
+
+<div class="header">
+<h1 class="title">JavaScript Obfuscator</h1>
+<p class="subtitle">Powered By Aliftzycrt🍓</p>
+</div>
+
+<div class="section">
+<h2 class="section-title"><i class="fas fa-file-code"></i> Input JavaScript</h2>
+
+<label class="label">Upload File .js</label>
+<input type="file" id="fileJS" class="input" accept=".js">
+
+<label class="label">Atau Paste Kode</label>
+<textarea id="input" class="input" placeholder="Paste atau upload JavaScript..."></textarea>
+
+<label class="label">Mode</label>
+<select id="mode" class="input">
+<option value="eval">Eval Encode</option>
+<option value="var">Variable Shuffle</option>
+<option value="invis">Invisible Unicode</option>
+<option value="china">China Style</option>
+<option value="japan">Japan Style</option>
+<option value="arab">Arabic Style</option>
+<option value="quantum">Quantum Lock</option>
+<option value="nebula">Nebula Hard</option>
+</select>
+
+<label class="label">Level</label>
+<input id="level" class="input" placeholder="Low / Medium / High / Hardcore">
+
+<button class="btn" onclick="obf()">
+<i class="fas fa-bolt"></i> Obfuscate
+</button>
+
+<button class="btn" style="margin-top:10px" onclick="downloadJS()">
+<i class="fas fa-download"></i> Download JS
+</button>
+</div>
+
+<div class="section">
+<h2 class="section-title"><i class="fas fa-lock"></i> Output</h2>
+<textarea id="output" class="input"></textarea>
+</div>
+
+<div class="section info">
+<h2 class="section-title"><i class="fas fa-info-circle"></i> Cara Menggunakan</h2>
+<ul>
+<li>Upload file <b>.js</b> atau paste kode</li>
+<li>Pilih mode & level</li>
+<li>Klik <b>Obfuscate</b></li>
+<li>Salin atau <b>Download JS</b></li>
+</ul>
+<div class="note">
+<b>Note:</b> Quantum & Nebula aktifkan anti inspect otomatis.
+</div>
+</div>
+
+</div>
+
+<script>
+// === FILE UPLOAD ===
+fileJS.onchange=()=>{
+const f=fileJS.files[0];
+if(!f) return;
+const r=new FileReader();
+r.onload=()=>input.value=r.result;
+r.readAsText(f);
+};
+
+// === CORE ===
+const b64=s=>btoa(unescape(encodeURIComponent(s)));
+const rv=()=>"_"+Math.random().toString(36).slice(2,8);
+
+// === ANTI INSPECT ===
+function antiInspect(){
+setInterval(()=>{
+debugger;
+if(window.outerWidth-window.innerWidth>160) document.body.innerHTML="";
+},1000);
+document.onkeydown=e=>{
+if(e.keyCode==123||e.ctrlKey&&e.shiftKey) return false;
+};
+}
+
+function obf(){
+let code=input.value;
+if(!code) return alert("Masukkan JavaScript dulu");
+
+let m=mode.value;
+let lvl=level.value||"𝕬𝖑𝖎𝖋𝖋𝗧𝘇𝘆";
+let o="";
+
+if(m==="eval") o=`eval(atob("${b64(code)}"));`;
+if(m==="var"){let v=rv();o=`(function(){var ${v}=${JSON.stringify(code)};eval(${v});})();`}
+if(m==="invis") o=code.split("").join("\u200b");
+if(m==="china") o=`var 变量=atob("${b64(code)}");eval(变量);`;
+if(m==="japan") o=`var 実行=atob("${b64(code)}");eval(実行);`;
+if(m==="arab") o=`var تنفيذ=atob("${b64(code)}");eval(تنفيذ);`;
+
+if(m==="quantum"||m==="nebula"){
+antiInspect();
+let a=b64(code);
+let b=b64(`eval(atob("${a}"))`);
+let v=rv();
+o=`(function(){${antiInspect.toString()}();eval(atob("${m==="nebula"?b:a}"));})();`;
+}
+
+output.value=`/* ${lvl} | 𝕬𝖑𝖎𝖋𝖋𝗧𝘇𝘆 */\n`+o;
+}
+
+function downloadJS(){
+const blob=new Blob([output.value],{type:"application/javascript"});
+const a=document.createElement("a");
+a.href=URL.createObjectURL(blob);
+a.download="obfuscated.js";
+a.click();
+}
+</script>
+
+</body>
+</html>
